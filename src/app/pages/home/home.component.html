@@ -1,0 +1,37 @@
+<div id="main">
+
+  <article class="post" *ngFor="let post of posts">
+    <header>
+      <div class="title">
+        <h2><a [routerLink]="['/articolo', post.id]">{{ post.title }}</a></h2>
+        <p>{{ post.excerpt }}</p>
+      </div>
+      <div class="meta">
+        <time class="published" [attr.datetime]="post.dateIso">{{ post.date }}</time>
+        <a href="#" class="author"><span class="name">{{ post.author }}</span><img src="images/avatar.jpg" alt="" /></a>
+      </div>
+    </header>
+    <a [routerLink]="['/articolo', post.id]" class="image featured" *ngIf="!post.media3d"><img [src]="post.image" alt="" /></a>
+    <a [routerLink]="['/articolo', post.id]" class="image featured solar" *ngIf="post.media3d">
+      <app-solar-system></app-solar-system>
+    </a>
+    <p *ngFor="let paragraph of post.body">{{ paragraph }}</p>
+    <footer>
+      <ul class="actions">
+        <li><a [routerLink]="['/articolo', post.id]" class="button large">Continue Reading</a></li>
+      </ul>
+      <ul class="stats">
+        <li><a href="#">{{ post.category }}</a></li>
+        <li><a href="#" class="icon solid fa-heart">{{ post.likes }}</a></li>
+        <li><a href="#" class="icon solid fa-comment">{{ post.comments }}</a></li>
+      </ul>
+    </footer>
+  </article>
+
+  <!-- Pagination -->
+  <ul class="actions pagination">
+    <li><a href="" class="disabled button large previous">Previous Page</a></li>
+    <li><a href="#" class="button large next">Next Page</a></li>
+  </ul>
+
+</div>

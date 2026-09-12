@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.solar-system {
+  width: 100%;
+  aspect-ratio: 840 / 341;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 3px;
+  position: relative;
+}
