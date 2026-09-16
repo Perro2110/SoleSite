@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { PostsService } from '../../services/posts.service';
-import { MiniPost, ListPost } from '../../models/post.model';
+import { Router, NavigationEnd, RouterLink } from '@angular/router';
+import { filter, Subscription } from 'rxjs';
+import { SiteService } from '../../services/site.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -11,12 +11,31 @@ import { MiniPost, ListPost } from '../../models/post.model';
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css'
 })
-export class SidebarComponent {
-  miniPosts: MiniPost[];
-  listPosts: ListPost[];
+export class SidebarComponent implements OnInit, OnDestroy {
+  missionStatement: string = '';
+  currentRoute: string = '';
+  private routerSub!: Subscription;
 
-  constructor(private postsService: PostsService) {
-    this.miniPosts = this.postsService.getMiniPosts();
-    this.listPosts = this.postsService.getListPosts();
+  constructor(private siteService: SiteService, private router: Router) {}
+
+  ngOnInit(): void {
+    this.missionStatement = this.siteService.getMissionStatement();
+    this.currentRoute = this.router.url;
+
+    this.routerSub = this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    ).subscribe((event: any) => {
+      this.currentRoute = event.urlAfterRedirects;
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.routerSub) {
+      this.routerSub.unsubscribe();
+    }
+  }
+
+  isSoleLogicsRoute(): boolean {
+    return this.currentRoute.includes('lesson-solelogics');
   }
 }

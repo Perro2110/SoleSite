@@ -1,6 +1,8 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { SiteService } from '../../services/site.service';
+import { EcosystemPackage } from '../../models/site.model';
 
 @Component({
   selector: 'app-header',
@@ -9,21 +11,19 @@ import { RouterLink } from '@angular/router';
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   menuOpen = false;
-  searchOpen = false;
+  corePackages: EcosystemPackage[] = [];
+
+  constructor(private siteService: SiteService) {}
+
+  ngOnInit(): void {
+    this.corePackages = this.siteService.getEcosystemPackages().filter(p => p.isCore);
+  }
 
   toggleMenu(event: Event): void {
     event.preventDefault();
     this.menuOpen = !this.menuOpen;
-    if (this.menuOpen) {
-      this.searchOpen = false;
-    }
-  }
-
-  toggleSearch(event: Event): void {
-    event.preventDefault();
-    this.searchOpen = !this.searchOpen;
   }
 
   closeMenu(): void {
@@ -33,6 +33,5 @@ export class HeaderComponent {
   @HostListener('document:keydown.escape')
   onEscape(): void {
     this.menuOpen = false;
-    this.searchOpen = false;
   }
 }

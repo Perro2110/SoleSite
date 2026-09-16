@@ -1,21 +1,28 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { PostsService } from '../../services/posts.service';
-import { Post } from '../../models/post.model';
-import { SolarSystemComponent } from '../../components/solar-system/solar-system.component';
+import { SiteService } from '../../services/site.service';
+import { EcosystemPackage } from '../../models/site.model';
+import { PipelineComponent } from '../../components/pipeline/pipeline.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterLink, SolarSystemComponent],
+  imports: [CommonModule, RouterLink, PipelineComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
-export class HomeComponent {
-  posts: Post[];
+export class HomeComponent implements OnInit {
+  missionStatement: string = '';
+  corePackages: EcosystemPackage[] = [];
+  extensionPackages: EcosystemPackage[] = [];
 
-  constructor(private postsService: PostsService) {
-    this.posts = this.postsService.getPosts();
+  constructor(private siteService: SiteService) {}
+
+  ngOnInit(): void {
+    this.missionStatement = this.siteService.getMissionStatement();
+    const allPkgs = this.siteService.getEcosystemPackages();
+    this.corePackages = allPkgs.filter(p => p.isCore);
+    this.extensionPackages = allPkgs.filter(p => !p.isCore);
   }
 }

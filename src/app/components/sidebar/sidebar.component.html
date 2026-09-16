@@ -1,62 +1,67 @@
 <section id="sidebar">
-
   <!-- Intro -->
   <section id="intro">
-    <a routerLink="/" class="logo"><img src="images/logo.jpg" alt="" /></a>
+    <a routerLink="/" class="logo"><img src="images/logo.jpg" alt="Sole.jl Logo" /></a>
     <header>
-      <h2>SOLE.jl</h2>
-      <p>Another fine responsive site template by <a href="http://html5up.net">HTML5 UP</a></p>
+      <h2>Sole.jl</h2>
+      <p>Long live transparent modeling!</p>
     </header>
   </section>
 
-  <!-- Mini Posts -->
-  <section>
-    <div class="mini-posts">
-      <article class="mini-post" *ngFor="let mp of miniPosts">
-        <header>
-          <h3><a [routerLink]="['/articolo', mp.id]">{{ mp.title }}</a></h3>
-          <time class="published" [attr.datetime]="mp.dateIso">{{ mp.date }}</time>
-          <a href="#" class="author"><img src="images/avatar.jpg" alt="" /></a>
-        </header>
-        <a [routerLink]="['/articolo', mp.id]" class="image"><img [src]="mp.image" alt="" /></a>
-      </article>
-    </div>
-  </section>
-
-  <!-- Posts List -->
-  <section>
+  <!-- Local Menu for SoleLogics Lesson -->
+  <section *ngIf="isSoleLogicsRoute()">
+    <h2>Lesson Content</h2>
     <ul class="posts">
-      <li *ngFor="let lp of listPosts">
+      <li>
         <article>
           <header>
-            <h3><a [routerLink]="['/articolo', lp.id]">{{ lp.title }}</a></h3>
-            <time class="published" [attr.datetime]="lp.dateIso">{{ lp.date }}</time>
+            <h3><a routerLink="/lesson-solelogics" fragment="description">Description</a></h3>
+            <p>What this package is for</p>
           </header>
-          <a [routerLink]="['/articolo', lp.id]" class="image"><img [src]="lp.image" alt="" /></a>
+        </article>
+      </li>
+      <li>
+        <article>
+          <header>
+            <h3><a routerLink="/lesson-solelogics" fragment="functionalities">Functionalities</a></h3>
+            <p>List of features and tools</p>
+          </header>
+        </article>
+      </li>
+      <li>
+        <article>
+          <header>
+            <h3><a routerLink="/lesson-solelogics" fragment="quickstart">Quickstart</a></h3>
+            <p>Installation and setup</p>
+          </header>
+        </article>
+      </li>
+      <li>
+        <article>
+          <header>
+            <h3><a routerLink="/lesson-solelogics" fragment="examples">Examples</a></h3>
+            <p>Code examples for each functionality</p>
+          </header>
         </article>
       </li>
     </ul>
   </section>
 
-  <!-- About -->
-  <section class="blurb">
-    <h2>Il Progetto</h2>
-    <p>Mauris neque quam, fermentum ut nisl vitae, convallis maximus nisl. Sed mattis nunc id lorem euismod amet placerat. Vivamus porttitor magna enim, ac accumsan tortor cursus at phasellus sed ultricies.</p>
+  <!-- About (only show on non-lesson pages) -->
+  <section class="blurb" *ngIf="!isSoleLogicsRoute()">
+    <h2>The Mission</h2>
+    <p>{{ missionStatement }}</p>
     <ul class="actions">
-      <li><a href="#" class="button">Learn More</a></li>
+      <li><a routerLink="/getting-started" class="button">Get Started</a></li>
     </ul>
   </section>
 
   <!-- Footer -->
   <section id="footer">
     <ul class="icons">
-      <li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-      <li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-      <li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-      <li><a href="#" class="icon solid fa-rss"><span class="label">RSS</span></a></li>
-      <li><a href="#" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+      <li><a href="https://github.com/aclai-lab/Sole.jl" class="icon" target="_blank"><i class="fab fa-github"></i></a></li>
+      <li><a href="https://aclai.unife.it/en/" class="icon" target="_blank"><i class="fas fa-flask"></i></a></li>
     </ul>
-    <p class="copyright">&copy; SOLE.jl. Design: <a href="http://html5up.net">HTML5 UP</a>. Images: <a href="http://unsplash.com">Unsplash</a>.</p>
+    <p class="copyright">&copy; Sole.jl. Layout based on a template by <a href="http://html5up.net">HTML5 UP</a>.</p>
   </section>
-
 </section>

@@ -1,37 +1,76 @@
 <div id="main">
 
-  <article class="post" *ngFor="let post of posts">
+  <!-- Hero Section -->
+  <article class="post">
     <header>
       <div class="title">
-        <h2><a [routerLink]="['/articolo', post.id]">{{ post.title }}</a></h2>
-        <p>{{ post.excerpt }}</p>
-      </div>
-      <div class="meta">
-        <time class="published" [attr.datetime]="post.dateIso">{{ post.date }}</time>
-        <a href="#" class="author"><span class="name">{{ post.author }}</span><img src="images/avatar.jpg" alt="" /></a>
+        <h2>Sole.jl</h2>
+        <p>A framework for symbolic, transparent, and interpretable machine learning.</p>
       </div>
     </header>
-    <a [routerLink]="['/articolo', post.id]" class="image featured" *ngIf="!post.media3d"><img [src]="post.image" alt="" /></a>
-    <a [routerLink]="['/articolo', post.id]" class="image featured solar" *ngIf="post.media3d">
-      <app-solar-system></app-solar-system>
-    </a>
-    <p *ngFor="let paragraph of post.body">{{ paragraph }}</p>
+    
+    <!-- Schematic Pipeline -->
+    <app-pipeline></app-pipeline>
+
     <footer>
       <ul class="actions">
-        <li><a [routerLink]="['/articolo', post.id]" class="button large">Continue Reading</a></li>
-      </ul>
-      <ul class="stats">
-        <li><a href="#">{{ post.category }}</a></li>
-        <li><a href="#" class="icon solid fa-heart">{{ post.likes }}</a></li>
-        <li><a href="#" class="icon solid fa-comment">{{ post.comments }}</a></li>
+        <li><a routerLink="/getting-started" class="button large">Get Started</a></li>
+        <li><a href="https://github.com/aclai-lab/Sole.jl" class="button large" target="_blank">View on GitHub</a></li>
       </ul>
     </footer>
   </article>
 
-  <!-- Pagination -->
-  <ul class="actions pagination">
-    <li><a href="" class="disabled button large previous">Previous Page</a></li>
-    <li><a href="#" class="button large next">Next Page</a></li>
-  </ul>
+  <!-- Mission Section -->
+  <article class="post">
+    <header>
+      <div class="title">
+        <h2>Mission</h2>
+        <p>Long live transparent modeling!</p>
+      </div>
+    </header>
+    <p>{{ missionStatement }}</p>
+  </article>
+
+  <!-- Ecosystem / Taxonomy Section -->
+  <article class="post" id="ecosystem">
+    <header>
+      <div class="title">
+        <h2>Ecosystem</h2>
+        <p>Core and extension packages</p>
+      </div>
+    </header>
+    
+    <h3>Core Packages</h3>
+    <div class="package-grid">
+      <div class="box" *ngFor="let pkg of corePackages">
+        <h4><a [href]="pkg.githubLink" target="_blank">{{ pkg.name }}</a></h4>
+        <p>{{ pkg.description }}</p>
+      </div>
+    </div>
+
+    <h3>Extension Packages</h3>
+    <div class="package-grid">
+      <div class="box" *ngFor="let pkg of extensionPackages">
+        <h4><a [href]="pkg.githubLink" target="_blank">{{ pkg.name }}</a></h4>
+        <p>{{ pkg.description }}</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Getting Started Teaser -->
+  <article class="post">
+    <header>
+      <div class="title">
+        <h2>Ready to try?</h2>
+        <p>Install the core logic package in a single step.</p>
+      </div>
+    </header>
+    <pre><code>using Pkg; Pkg.add("SoleLogics")</code></pre>
+    <footer>
+      <ul class="actions">
+        <li><a routerLink="/getting-started" class="button large">Read the full guide</a></li>
+      </ul>
+    </footer>
+  </article>
 
 </div>

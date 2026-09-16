@@ -1,36 +1,37 @@
-# SOLE.jl — Sito in Angular
+# Sole.jl — Website
 
-Versione Angular (standalone components, Angular 18) del sito ispirato al template
-"Future Imperfect" (HTML5 UP), personalizzato per il framework Julia **SOLE.jl**.
+Angular 18 landing page for the **Sole.jl** symbolic machine learning framework.
+Built upon the "Future Imperfect" (HTML5 UP) template, refitted into a software package site.
 
-## Struttura del progetto
+## Project Structure
 
-```
+```text
 src/app/
 ├── components/
-│   ├── header/       → header + menu a scomparsa (nav, ricerca, menu laterale)
-│   └── sidebar/      → logo, mini-post, lista articoli, box "Il Progetto", footer
+│   ├── header/         → Main navigation (Home, Getting Started, GitHub, Docs)
+│   ├── sidebar/        → Project mission, ecosystem quick links, footer
+│   ├── code-block/     → Monospace code formatting panel for examples
+│   └── solar-system/   → Three.js 3D animation of the Julia/Sole ecosystem
 ├── pages/
-│   ├── home/         → pagina principale con i 3 articoli in evidenza
-│   └── article/      → pagina di dettaglio articolo (equivalente a single.html)
-├── models/post.model.ts       → interfacce Post / MiniPost / ListPost
-├── services/posts.service.ts  → dati dei contenuti (titoli SOLE.jl + testo lorem ipsum)
-├── app.routes.ts              → routing ('' → Home, 'articolo/:id' → Article)
-└── app.component.*            → layout generale (#wrapper con Header, RouterOutlet, Sidebar)
+│   ├── home/           → Hero visual, mission statement, and package taxonomy
+│   └── getting-started/→ Installation guide and complete ML pipeline examples
+├── models/site.model.ts       → Data models (EcosystemPackage, CodeExample)
+├── services/site.service.ts   → Content service providing texts, packages, and code
+├── app.routes.ts              → Routing ('' → Home, 'getting-started' → Getting Started)
+└── app.component.*            → Main layout (#wrapper with Header, RouterOutlet, Sidebar)
 ```
 
-Gli asset originali del template (CSS, font Font Awesome, immagini) sono in `public/`,
-servita da Angular come root statica (`assets/css/...`, `images/...`).
+The original template assets (CSS, Font Awesome, images) are located in `public/`.
 
-## Avvio in locale
+## Local Development
 
 ```bash
 npm install
 npm start        # ng serve, http://localhost:4200
 ```
 
-## Build di produzione
+## Production Build
 
 ```bash
-npm run build     # output in dist/sole-jl-angular/browser
+npm run build     # output in dist/
 ```

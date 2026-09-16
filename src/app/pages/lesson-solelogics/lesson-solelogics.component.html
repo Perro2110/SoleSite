@@ -1,0 +1,51 @@
+<article class="post">
+  <header>
+    <div class="title">
+      <h2>{{ lesson.title }}</h2>
+      <p>A deep dive into computational logic in Julia.</p>
+    </div>
+  </header>
+
+  <section id="description">
+    <h3>What this package is for</h3>
+    <p>{{ lesson.description }}</p>
+    <p>
+      It forms the foundational layer for <strong>Sole.jl</strong>, designed specifically for machine learning based on modal logics.
+      Whether you are parsing simple propositional statements or working with complex spatio-temporal Region Connection Calculus, 
+      this package offers robust and performant structures.
+    </p>
+  </section>
+
+  <section id="functionalities">
+    <h3>Functionalities</h3>
+    <ul>
+      <li>Propositional and (multi)modal logics manipulation (atoms, logical constants, alphabets, grammars, crisp/fuzzy algebras)</li>
+      <li>Logical formulas operations (parsing, random generation, minimization)</li>
+      <li>Logical interpretations (e.g., propositional valuations, Kripke structures)</li>
+      <li>Algorithms for finite model checking (checking that a formula is satisfied by an interpretation)</li>
+    </ul>
+  </section>
+
+  <section id="quickstart">
+    <h3>Quickstart</h3>
+    <p>Install the package using Julia's Pkg manager:</p>
+    <app-code-block language="julia" code="using Pkg; Pkg.add(&quot;SoleLogics&quot;)
+using SoleLogics"></app-code-block>
+  </section>
+
+  <section id="examples">
+    <h3>Examples</h3>
+    <p>Below are quickstart examples for each major functionality exposed by the package.</p>
+    <div *ngFor="let section of lesson.sections">
+      <h4>{{ section.title }}</h4>
+      <p>{{ section.description }}</p>
+      <app-code-block language="julia" [code]="section.code"></app-code-block>
+    </div>
+  </section>
+  
+  <footer>
+    <ul class="actions">
+      <li><a routerLink="/" class="button large">Back Home</a></li>
+    </ul>
+  </footer>
+</article>

@@ -1,0 +1,32 @@
+<article class="post">
+  <header>
+    <div class="title">
+      <h2>Getting Started with Sole.jl</h2>
+      <p>Install the foundational package and run your first symbolic ML pipelines.</p>
+    </div>
+  </header>
+
+  <section>
+    <h3>Installation</h3>
+    <p>To start using computational logic in Julia, install the core <code>SoleLogics</code> package via the Julia REPL:</p>
+    <app-code-block language="julia" code="using Pkg; Pkg.add(&quot;SoleLogics&quot;)
+using SoleLogics"></app-code-block>
+  </section>
+
+  <section *ngFor="let example of codeExamples">
+    <h3>{{ example.title }}</h3>
+    <p>{{ example.description }}</p>
+    <app-code-block language="julia" [code]="example.code"></app-code-block>
+  </section>
+
+  <section>
+    <h3>Going Further</h3>
+    <p>
+      SoleLogics goes much further than simple pipelines. You can generate random formulas (<code>randformula</code>), 
+      explore temporal logics with the <code>FullDimensionalFrame</code>, and work with Interval Algebra (IA) relations.
+    </p>
+    <ul class="actions">
+      <li><a href="https://aclai-lab.github.io/SoleLogics.jl/stable" class="button large" target="_blank">Read the SoleLogics Docs</a></li>
+    </ul>
+  </section>
+</article>

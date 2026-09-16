@@ -1,23 +1,18 @@
 <!-- Header -->
 <header id="header">
-  <h1><a routerLink="/">SOLE.jl</a></h1>
+  <h1><a routerLink="/">Sole.jl</a></h1>
   <nav class="links">
     <ul>
       <li><a routerLink="/">Home</a></li>
-      <li><a href="#">Modelli</a></li>
-      <li><a href="#">Tutorial</a></li>
-      <li><a href="#">Documentazione</a></li>
-      <li><a href="#">Ecosistema</a></li>
+      <li><a routerLink="/getting-started">Getting Started</a></li>
+      <li><a routerLink="/lesson-solelogics">SoleLogics Lesson</a></li>
+      <li><a routerLink="/" fragment="ecosystem">Ecosystem</a></li>
+      <li><a href="https://aclai-lab.github.io/SoleLogics.jl/stable" target="_blank">Docs</a></li>
+      <li><a href="https://github.com/aclai-lab/Sole.jl" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
     </ul>
   </nav>
   <nav class="main">
     <ul>
-      <li class="search" [class.active]="searchOpen">
-        <a class="fa-search" href="#search" (click)="toggleSearch($event)">Search</a>
-        <form id="search" method="get" action="#" *ngIf="searchOpen">
-          <input type="text" name="query" placeholder="Search" />
-        </form>
-      </li>
       <li class="menu">
         <a class="fa-bars" href="#menu" (click)="toggleMenu($event)">Menu</a>
       </li>
@@ -27,49 +22,15 @@
 
 <!-- Menu -->
 <section id="menu" [class.visible]="menuOpen">
-
-  <!-- Search -->
-  <section>
-    <form class="search" method="get" action="#">
-      <input type="text" name="query" placeholder="Search" />
-    </form>
-  </section>
-
   <!-- Links -->
   <section>
     <ul class="links">
-      <li>
-        <a href="#">
-          <h3>Regole Simboliche</h3>
-          <p>Feugiat tempus veroeros dolor</p>
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <h3>Alberi di Decisione</h3>
-          <p>Sed vitae justo condimentum</p>
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <h3>Logica Modale</h3>
-          <p>Phasellus sed ultricies mi congue</p>
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <h3>Integrazione con Julia</h3>
-          <p>Porta lectus amet ultricies</p>
+      <li *ngFor="let pkg of corePackages">
+        <a [href]="pkg.githubLink" target="_blank">
+          <h3>{{ pkg.name }}</h3>
+          <p>{{ pkg.description }}</p>
         </a>
       </li>
     </ul>
   </section>
-
-  <!-- Actions -->
-  <section>
-    <ul class="actions stacked">
-      <li><a href="#" class="button large fit">Log In</a></li>
-    </ul>
-  </section>
-
 </section>
