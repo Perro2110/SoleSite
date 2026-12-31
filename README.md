@@ -1,36 +1,32 @@
-# SOLE.jl — Sito in Angular
+# SoleSite
 
-Versione Angular (standalone components, Angular 18) del sito ispirato al template
-"Future Imperfect" (HTML5 UP), personalizzato per il framework Julia **SOLE.jl**.
+A website for [Sole.jl](https://github.com/aclai-lab/Sole.jl), the Julia framework for symbolic machine learning, built with Angular 18. The design comes from the "Future Imperfect" template by [HTML5 UP](https://html5up.net/).
 
-## Struttura del progetto
+A work in progress: the layout is there, the articles still have placeholder text.
+
+## Run
+
+```bash
+npm install
+npm start        # http://localhost:4200
+```
+
+For the production build, `npm run build` writes to `dist/sole-jl-angular/browser`.
+
+## Structure
 
 ```
 src/app/
 ├── components/
-│   ├── header/       → header + menu a scomparsa (nav, ricerca, menu laterale)
-│   └── sidebar/      → logo, mini-post, lista articoli, box "Il Progetto", footer
+│   ├── header/                  header and slide-out menu
+│   └── sidebar/                 logo, short posts, article list, footer
 ├── pages/
-│   ├── home/         → pagina principale con i 3 articoli in evidenza
-│   └── article/      → pagina di dettaglio articolo (equivalente a single.html)
-├── models/post.model.ts       → interfacce Post / MiniPost / ListPost
-├── services/posts.service.ts  → dati dei contenuti (titoli SOLE.jl + testo lorem ipsum)
-├── app.routes.ts              → routing ('' → Home, 'articolo/:id' → Article)
-└── app.component.*            → layout generale (#wrapper con Header, RouterOutlet, Sidebar)
+│   ├── home/                    front page with three featured articles
+│   └── article/                 a single article
+├── models/post.model.ts         types for the posts
+├── services/posts.service.ts    the content
+├── app.routes.ts                routes: '' and 'articolo/:id'
+└── app.component.*              overall layout
 ```
 
-Gli asset originali del template (CSS, font Font Awesome, immagini) sono in `public/`,
-servita da Angular come root statica (`assets/css/...`, `images/...`).
-
-## Avvio in locale
-
-```bash
-npm install
-npm start        # ng serve, http://localhost:4200
-```
-
-## Build di produzione
-
-```bash
-npm run build     # output in dist/sole-jl-angular/browser
-```
+The template's own files (styles, icon fonts, images) are in `public/`.
